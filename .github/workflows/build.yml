@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip -o Finix-Auto-Totem.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -13,7 +14,8 @@ jobs:
         with:
           gradle-version: 9.2.1
       - run: gradle build --stacktrace
+        working-directory: Finix-Auto-Totem
       - uses: actions/upload-artifact@v4
         with:
           name: finix-auto-totem
-          path: build/libs/*.jar
+          path: Finix-Auto-Totem/build/libs/*.jar
